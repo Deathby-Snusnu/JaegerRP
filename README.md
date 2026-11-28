@@ -1,3 +1,16 @@
+## 0.6.1: Mehrsprachiger RP-Sprachschatz, Entwicklungsentwurf
+
+Diese Erweiterung vertieft die eigenständige Rollenspielstimme für **Jäger mit Tierbegleiter, Bögen und Schusswaffen** in `deDE`, `enUS` und `frFR`. Die neuen `VoicesExpansion.lua`-Dateien werden nach den vorhandenen `Expansion.lua`-Texten geladen. Ihre Einträge erweitern bestehende Pools, ohne eigene Texte zu überschreiben.
+
+- Fünf Zauberschlüssel: `MEND_PET`, `CALL_PET`, `SERPENT_STING`, `AUTO_SHOT`, `BESTIAL_WRATH`. Pro Schlüssel eine neue gesprochene Zeile und eine beschreibende `*...*`-Geste je Sprache.
+- Drei Ambient-Pools: `PET`, `BOW`, `FIREARM`. Je zwei neue Varianten pro Pool und Sprache.
+- 16 zusätzliche Texte pro Sprache, 48 je Klassen-AddOn. Alle Formulierungen sind original; keine Liedzitate.
+- Die `*...*`-Kennzeichnung wird weiterhin vom bestehenden Klassen-Chat-Handler ausgewertet. Textpools enthalten bewusst keine Zielplatzhalter, damit ein Selbstzauber oder eine unabhängige Aktion nicht ein fremdes Ziel anspricht.
+- Keine neuen AddOn-Events, kein Zugriff auf geschützte UI-Aktionen und kein automatischer Buff-Dank.
+- Regressionstest in `tests/test_voices_expansion_20261128.py`. Vor der Freigabe den GitHub-Workflow sowie die Ingame-Ausgabe für `/say`, `/me` und Ambient prüfen.
+
+**Versionierung:** Die TOC trägt für diese Entwicklung `0.6.1`; es wurde noch kein Release erstellt. Beim späteren Merge müssen RPTextStudio und RPAddOns die neuen Dateien und den Versionsstand übernehmen.
+
 ## MusicRP: optionale Songmotive
 
 Sechs neue, eigenständig formulierte Musik-Anspielungen für Jäger (z. B. Biergar Fassbart) in **deDE, enUS und frFR**.
