@@ -28,7 +28,7 @@ class ExpandedVoices(unittest.TestCase):
                 data = (directory / "VoicesExpansion.lua").read_text(encoding="utf-8")
                 spell_source = (directory / "Texts.lua").read_text(encoding="utf-8")
                 ambient_source = (directory / "Ambient.lua").read_text(encoding="utf-8")
-                self.assertIn("local function append(pool, additions)", data)
+                self.assertIn("local function append(pool, additions, targetPool)", data)
                 self.assertNotIn("SendChatMessage", data)
                 self.assertNotIn("COMBAT_LOG_EVENT_UNFILTERED", data)
                 for key in SPELLS:
@@ -39,7 +39,7 @@ class ExpandedVoices(unittest.TestCase):
                     self.assertIn("append(root.ambient." + key + ",", data)
                 voice_lines = []
                 for line in data.splitlines():
-                    if line.startswith("append(root."):
+                    if line.startswith("append(root.") or line.startswith("local petLines ="):
                         voice_lines.extend(re.findall(r'"([^"]+)"', line))
                 self.assertEqual(len(voice_lines), 16)
                 self.assertEqual(len(voice_lines), len(set(voice_lines)))
