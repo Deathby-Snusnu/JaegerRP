@@ -650,6 +650,63 @@ for _, entry in ipairs(races) do
     end
 end
 
+-- Expanded hunter voices remain reachable with and without targets.
+local voiceRandom = math.random
+for _, lang in ipairs({"deDE", "enUS", "frFR"}) do
+    local hunter = newClient({race="Human", pet="Companion"})
+    hunter.target = "Quarry"
+    hunter.command("language " .. lang)
+    hunter.env.JaegerRP_CharacterDB.racialTextChance = 0
+    local data = hunter.addon.localeData[lang]
+    for _, key in ipairs({"MEND_PET", "BESTIAL_WRATH", "SERPENT_STING", "AUTO_SHOT"}) do
+        local group = data.texts[key].gruppe
+        for offset = 0, 1 do
+            math.random = function(n) if n == 100 then return 100 end return n - offset end
+            check(hunter.addon.BuildText(key) == group[#group - offset],
+                lang .. " targeted expanded voice " .. key)
+            hunter.pet, hunter.target = nil, nil
+            check(hunter.addon.BuildText(key) == group[#group - offset],
+                lang .. " target-free expanded voice " .. key)
+            hunter.pet, hunter.target = "Companion", "Quarry"
+        end
+    end
+    math.random = voiceRandom
+end
+
+-- Generic pet additions are also available through each selected racial pool.
+for _, entry in ipairs(races) do
+    local hunter = newClient({race=entry[1], raceId=entry[3], faction=entry[4]})
+    for _, lang in ipairs({"deDE", "enUS", "frFR"}) do
+        hunter.command("language " .. lang)
+        local data = hunter.addon.localeData[lang]
+        local pool = (data.ambientRacial[entry[2]] or {}).PET
+            or (data.ambientRacialExtra[entry[2]] or {}).PET
+        local generic = data.ambient.PET
+        for offset = 0, 1 do
+            math.random = function(n) return n - offset end
+            check(hunter.addon.BuildAmbient("PET") == generic[#generic - offset],
+                lang .. " racial expanded pet ambient " .. entry[2])
+        end
+        math.random = function() return 1 end
+        check(hunter.addon.BuildAmbient("PET") == pool[1],
+            lang .. " existing racial pet ambient " .. entry[2])
+        math.random = voiceRandom
+    end
+end
+
+local genericHunter = newClient({race="Unknown"})
+genericHunter.addon.StylizeRacialText = nil
+for _, lang in ipairs({"deDE", "enUS", "frFR"}) do
+    genericHunter.command("language " .. lang)
+    local pool = genericHunter.addon.localeData[lang].ambient.PET
+    for offset = 0, 1 do
+        math.random = function(n) return n - offset end
+        check(genericHunter.addon.BuildAmbient("PET") == pool[#pool - offset],
+            lang .. " generic expanded pet ambient")
+    end
+    math.random = voiceRandom
+end
+
 local actionHunter = newClient({race="Human"})
 local originalRandom = math.random
 math.random = function() return 2 end
