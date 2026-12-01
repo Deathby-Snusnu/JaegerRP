@@ -2,7 +2,12 @@
 
 Aenderungen an JaegerRP werden in dieser Datei dokumentiert.
 
-## Aktueller Quellstand: 0.6.0 (unveröffentlicht)
+## Aktueller Quellstand: 0.6.1 (unveröffentlicht)
+
+- Dreisprachige zusätzliche RP-Stimmen für Tierbegleiter, Bögen und Schusswaffen (PR #12); vorhandene Texte und Fähigkeiten bleiben erhalten.
+- Version `0.6.1` entspricht der TOC. Ingame-Abnahme bleibt separat erforderlich.
+
+## Historischer Quellstand: 0.6.0 (unveröffentlicht)
 
 - Alle 58 Forever-Jäger-Zauber mit expliziter Zielkategorie versehen; 44 zuvor fehlende allgemeine RP-Schlüssel in deDE, enUS und frFR mit individuellen Ansagen und /me-Emotes ergänzt.
 - Kulturelle Sprachstile für acht spielbare Jägervarianten plus neutralen Skyborne-Fallback eingeführt; die Hohe Ordnung und Windformer verwenden unterschiedliche Stimmen.

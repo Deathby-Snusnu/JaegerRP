@@ -1,4 +1,8 @@
-## 0.6.1: Mehrsprachiger RP-Sprachschatz, Entwicklungsentwurf
+## Aktueller Quellstand
+
+Die TOC deklariert Version `0.6.1` und Interface `16001`. Der Sprachschatz wurde erweitert; die 58 Zauberbuch-Einträge bleiben erhalten. Dies ist ein Quellstand, kein Nachweis eines Releases oder einer Ingame-Abnahme.
+
+## 0.6.1: Mehrsprachiger RP-Sprachschatz
 
 Diese Erweiterung vertieft die eigenständige Rollenspielstimme für **Jäger mit Tierbegleiter, Bögen und Schusswaffen** in `deDE`, `enUS` und `frFR`. Die neuen `VoicesExpansion.lua`-Dateien werden nach den vorhandenen `Expansion.lua`-Texten geladen. Ihre Einträge erweitern bestehende Pools, ohne eigene Texte zu überschreiben.
 
@@ -336,7 +340,7 @@ Er ersetzt keinen Test im WoW-Client.
 
 ## Kompatibilität
 
-Die TOC deklariert Interface `16001` und Version `0.6.0`. Dies belegt keine
+Die TOC deklariert Interface `16001` und Version `0.6.1`. Dies belegt keine
 Kompatibilität mit anderen Clientversionen; ein Ingame-Test bleibt erforderlich.
 
 Für Chat-Ausgaben wird `C_ChatInfo.SendChatMessage` benötigt. Ein Client
