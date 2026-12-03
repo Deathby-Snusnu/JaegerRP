@@ -2,7 +2,7 @@
 ## Title: Jaeger RP
 ## Notes: Rollenspieltexte fuer Jaeger und ihre Begleiter
 ## Author: Hannes
-## Version: 0.6.1
+## Version: 0.6.2
 ## SavedVariablesPerCharacter: JaegerRP_CharacterDB
 ## OptionalDeps: RPChatMod
 
@@ -41,5 +41,6 @@ core\RacialVoices.lua
 core\Chat.lua
 core\Cooldown.lua
 core\Ambient.lua
+core\CommandDiagnostics.lua
 core\Commands.lua
 JaegerRP.lua

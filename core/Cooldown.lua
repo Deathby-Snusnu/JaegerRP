@@ -15,3 +15,7 @@ end
 function addon.StartCooldown()
     lastRPText = GetTime()
 end
+
+function addon.GetRemainingCooldown()
+    return lastRPText and math.max(0, addon.db.cooldown - (GetTime() - lastRPText)) or 0
+end

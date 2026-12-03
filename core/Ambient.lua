@@ -51,6 +51,8 @@ function addon.QueueAmbient(category)
     pendingCategory = category or chooseCategory()
     return true
 end
+function addon.HasPendingAmbient() return pendingCategory ~= nil end
+
 function addon.FlushPendingAmbient()
     if not pendingCategory or not addon.db or not addon.db.ambientEnabled then return false end
     if not addon.db.ambientInCombat and UnitAffectingCombat("player") then return false end

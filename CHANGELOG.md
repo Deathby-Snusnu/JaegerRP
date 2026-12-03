@@ -2,7 +2,12 @@
 
 Aenderungen an JaegerRP werden in dieser Datei dokumentiert.
 
-## Aktueller Quellstand: 0.6.1 (unveröffentlicht)
+## Aktueller Quellstand: 0.6.2 (unveröffentlicht)
+
+- Version `0.6.2` entspricht der TOC.
+- Gemeinsame Konsolenhilfe, Status, Debug, Rassentextchance und lesende Abfragen. Keine Änderung der Textpools oder SavedVariables.
+
+## Historischer Quellstand: 0.6.1 (unveröffentlicht)
 
 - Dreisprachige zusätzliche RP-Stimmen für Tierbegleiter, Bögen und Schusswaffen (PR #12); vorhandene Texte und Fähigkeiten bleiben erhalten.
 - Version `0.6.1` entspricht der TOC. Ingame-Abnahme bleibt separat erforderlich.
