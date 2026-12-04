@@ -62,7 +62,7 @@ function addon.CommandDebug(expectedClass, version)
         " | RPChatMod=" .. (type(_G.RPChatMod) == "table" and "geladen" or "nicht geladen"))
     local locales = {}
     for _, code in ipairs({"deDE", "enUS", "frFR"}) do
-        if type(addon.localeData) == "table" and type(addon.localeData[code]) == "table" then
+        if addon.IsLocaleLoaded(code) then
             locales[#locales+1] = code
         end
     end
