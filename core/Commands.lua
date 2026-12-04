@@ -102,7 +102,7 @@ local function ShowDynamicList(mode, kind)
 end
 
 local function ShowHelp()
-    addon.Notify("/jrp music on|off|status|chance 0-100")
+    addon.CommandHelp("/jrp")
     addon.Notify("/jrp help | list [racial|all] | status")
     addon.Notify("/jrp chance 0-100 | /jrp cooldown 0-3600")
     addon.Notify("/jrp channel [SAY | YELL | PARTY | RAID | INSTANCE_CHAT | AUTO]")
@@ -248,13 +248,16 @@ function addon.HandleCommand(message)
     command = command and command:lower() or "help"
     argument = argument or ""
 
+    if command == "?" then command = "help" end
+    if addon.HandleCommandQuery(command, argument, "/jrp") then return end
     if command == "help" and argument == "" then
         ShowHelp()
     elseif command == "list" then
         ShowDynamicList(argument:lower(), "jrp")
     elseif command == "status" and argument == "" then
-        addon.Notify(string.format("Chance: %g%% | Cooldown: %gs | Sprachkanal: %s | Sprache: %s",
-            addon.db.textChance, addon.db.cooldown, addon.db.chatChannel, addon.GetOutputLanguage()))
+        addon.CommandStatus()
+    elseif command == "debug" and argument == "" then
+        addon.CommandDebug("HUNTER", "0.6.2")
     elseif command == "chance" or command == "cooldown" then
         HandleNumber(command, argument)
     elseif command == "ambient" then
