@@ -6,7 +6,7 @@ addon.localeData.enUS.racialVoices = {
         MM = {"By my beard! ", "A dwarf knows a sure shot. "},
         SV = {"Stone and steel! ", "I'll hold the line. "},
         BT = {"Patience is harder than granite. ", "Give up? Not with this beard. "},
-        actions = {"checks the heavy belt and ", "taps the quiver once and"},
+        actions = {"checks the heavy belt and ", "checks the ammunition and"},
     },
     Human = { BM = {"Trust carries us further than orders. ", "Even the watch needs friends. "},
         MM = {"For our companions! ", "Keep a clear eye on the road home. "},

@@ -77,7 +77,7 @@ addon.localeData.deDE.ambient = {
         "Wer den letzten Kanten Brot versteckt hat, möge jetzt beichten.",
         "*zählt die Rationen und behält dabei seinen Begleiter im Auge.*",
         "*schneidet eine kleine Portion Trockenfleisch ab.*",
-        "Karte, Köcher, Wasser. Nicht in dieser Reihenfolge essen.",
+        "Karte, Munition, Wasser. Nicht in dieser Reihenfolge essen.",
     },
     TROPHY = {
         "Eine Trophäe erzählt von einem Kampf. Nicht immer von Klugheit.",

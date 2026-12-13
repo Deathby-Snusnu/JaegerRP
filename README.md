@@ -1,10 +1,14 @@
-## Aktueller Quellstand: Version `0.6.2`
+## Aktueller Quellstand: Version `0.7.0`
+
+Erste redaktionelle Inhaltswelle: 58 Zauberbuchschlüssel mit neuen individuellen Dialogen und Emotes in allen drei Sprachen, keine neuen Spell-IDs oder Cast-Zuordnungen. Alle neun vorhandenen Volksprofile (inklusive neutralem Skyborne-Fallback) erhalten individuelle CALL_PET, AIMED_SHOT, MEND_PET und PET-Ambient-Paare. Allgemeine neue Texte berücksichtigen Bögen, Armbrüste und Schusswaffen. Der fest codierte Begleitername OldSooty wurde aus dem allgemeinen Zwergen-Ambient entfernt; ausgewählte alte Rassen- und Fähigkeitentexte waffenneutral formuliert. Elf weitere Ambient-Kategorien vertieft, sechs vorhandene MusicRP-Pools um je ein Originalpaar erweitert. Keine neuen Events, keine Änderung an SavedVariables oder Zielauflösung. Ingame-Abnahme offen.
+
+## Historischer Quellstand: Version `0.6.2`
 
 Gemeinsame Konsolenhilfe, Status und Debug, `racial 0-100` und lesende Einstellungsabfragen für chance, cooldown, racial, language/lang und channel. Diagnose bleibt lokal; keine neuen Events oder Chat-Automatik. Bestehende Makros und Einstellungen bleiben erhalten.
 
-## Aktueller Quellstand
+## Historischer Quellstand
 
-Die TOC deklariert Version `0.6.1` und Interface `16001`. Der Sprachschatz wurde erweitert; die 58 Zauberbuch-Einträge bleiben erhalten. Dies ist ein Quellstand, kein Nachweis eines Releases oder einer Ingame-Abnahme.
+Die TOC deklarierte Version `0.6.1` und Interface `16001`. Der Sprachschatz wurde erweitert; die 58 Zauberbuch-Einträge bleiben erhalten. Dies ist ein Quellstand, kein Nachweis eines Releases oder einer Ingame-Abnahme.
 
 ## 0.6.1: Mehrsprachiger RP-Sprachschatz
 

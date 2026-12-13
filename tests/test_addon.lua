@@ -673,7 +673,7 @@ for _, lang in ipairs({"deDE", "enUS", "frFR"}) do
     math.random = voiceRandom
 end
 
--- Generic pet additions are also available through each selected racial pool.
+-- Authored racial pet additions are selected instead of generic copies.
 for _, entry in ipairs(races) do
     local hunter = newClient({race=entry[1], raceId=entry[3], faction=entry[4]})
     for _, lang in ipairs({"deDE", "enUS", "frFR"}) do
@@ -684,8 +684,11 @@ for _, entry in ipairs(races) do
         local generic = data.ambient.PET
         for offset = 0, 1 do
             math.random = function(n) return n - offset end
-            check(hunter.addon.BuildAmbient("PET") == generic[#generic - offset],
+            local line = hunter.addon.BuildAmbient("PET")
+            check(line == pool[#pool - offset],
                 lang .. " racial expanded pet ambient " .. entry[2])
+            check(line ~= generic[#generic - offset],
+                lang .. " racial pet voice is distinct " .. entry[2])
         end
         math.random = function() return 1 end
         check(hunter.addon.BuildAmbient("PET") == pool[1],
@@ -693,6 +696,49 @@ for _, entry in ipairs(races) do
         math.random = voiceRandom
     end
 end
+
+-- Both generic and racial camp-life lines remain reachable.
+local ambientRaces = {}
+for _, entry in ipairs(races) do ambientRaces[#ambientRaces + 1] = entry end
+ambientRaces[#ambientRaces + 1] = {"Skyborne", "Skyborne"}
+for _, entry in ipairs(ambientRaces) do
+    local hunter = newClient({race=entry[1], raceId=entry[3], faction=entry[4]})
+    hunter.addon.StylizeRacialText = function(_, _, _, line) return "Styled: " .. line end
+    check(hunter.addon.GetPlayerRaceToken() == entry[2], "ambient race " .. entry[2])
+    for _, lang in ipairs({"deDE", "enUS", "frFR"}) do
+        hunter.command("language " .. lang)
+        local data = hunter.addon.localeData[lang]
+        for _, category in ipairs({"CAMP", "TRACKING", "WATCH", "WEATHER"}) do
+            local racial = (data.ambientRacial[entry[2]] or {})[category]
+                or (data.ambientRacialExtra[entry[2]] or {})[category]
+            local generic = data.ambient[category]
+            check(racial and #racial > 0, lang .. " racial pool " .. entry[2] .. "/" .. category)
+            math.random = function() return 1 end
+            check(hunter.addon.BuildAmbient(category) == racial[1],
+                lang .. " racial ambient " .. entry[2] .. "/" .. category)
+            for offset = 0, 1 do
+                math.random = function(n) return n - offset end
+                check(hunter.addon.BuildAmbient(category) == "Styled: " .. generic[#generic - offset],
+                    lang .. " generic expanded ambient " .. entry[2] .. "/" .. category)
+            end
+        end
+    end
+    math.random = voiceRandom
+end
+
+local ambientFallback = newClient({race="Unknown"})
+ambientFallback.addon.GetOutputLanguage = function() return "frFR" end
+ambientFallback.addon.GetLocalePoolExact = function(lang, kind)
+    if lang == "deDE" and kind == "ambientRacial" then return {"%s", "Racial."} end
+    if lang == "deDE" and kind == "ambient" then return {"%p", "Generic."} end
+end
+ambientFallback.addon.StylizeRacialText = function(_, _, _, line) return "Styled: " .. line end
+math.random = function() return 1 end
+check(ambientFallback.addon.BuildAmbient("CAMP") == "Racial.", "fallback racial line stays unstyled")
+math.random = function(n) return n end
+check(ambientFallback.addon.BuildAmbient("CAMP") == "Styled: Generic.",
+    "fallback generic line stays styled after filtering")
+math.random = voiceRandom
 
 local genericHunter = newClient({race="Unknown"})
 genericHunter.addon.StylizeRacialText = nil
