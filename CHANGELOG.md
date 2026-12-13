@@ -4,8 +4,9 @@ Aenderungen an JaegerRP werden in dieser Datei dokumentiert.
 
 ## Aktueller Quellstand: 0.7.0 (unveröffentlicht)
 
-- 38 Zauberbuchschlüssel mit zwei individuellen Originalvarianten pro Sprache vertieft; vorhandene 58 Zauberbuch-Einträge und sämtliche manuellen Schlüssel erhalten.
+- Alle 58 Zauberbuchschlüssel mit zwei individuellen Originalvarianten pro Sprache vertieft; vorhandene 58 Zauberbuch-Einträge und sämtliche manuellen Schlüssel erhalten.
 - Neun vorhandene Volksprofile mit jeweils drei neuen Fähigkeitspaaren (CALL_PET, AIMED_SHOT, MEND_PET) sowie individuellen PET-Ambient-Paaren. Allgemeines PET-Motiv bleibt im allgemeinen Pool statt in alle Rassenpools kopiert zu werden.
+- Elf weitere Ambient-Kategorien und sechs MusicRP-Pools je Sprache erweitert; Rapid-Fire-Musiktexte waffenneutral formuliert.
 - Keine neuen Events, Spell-IDs oder Änderungen an Zielauflösung, persönlichen Texten und SavedVariables.
 
 ## Historischer Quellstand: 0.6.2 (unveröffentlicht)

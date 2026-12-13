@@ -93,3 +93,46 @@ for race, voices in pairs(racialHunts) do
     local pool = (root.ambientRacial[race] or {}).PET or assert(root.ambientRacialExtra[race].PET,race)
     append(pool,voices.PET)
 end
+
+local remaining = {
+    SCARE_BEAST = {"A warning call is enough. The wilds know their boundaries.", "*straightens and gives a resolute warning call.*"},
+    SUMMON_HAWK = {"Some paths only make sense when viewed from above.", "*raises an arm in a silent greeting toward the sky.*"},
+    TRANQUILIZING_SHOT = {"Less agitation. More sense. A good rule for me too.", "*aligns the weapon with particular calm and watches the reaction.*"},
+    INTIMIDATION = {"My companion needs no lengthy introduction.", "*gives the companion a brief signal and stays alert.*"},
+    ARCANE_SHOT = {"Today magic takes on part of the hunting work.", "*follows the projectile's arcane glow with a focused gaze.*"},
+    CONCUSSIVE_SHOT = {"A little head start can mean a long road.", "*places a measured shot and watches the movement that follows.*"},
+    DISTRACTING_SHOT = {"The performance is over here. I shall take the unpleasant part.", "*draws attention to the current position with a conspicuous shot.*"},
+    MULTI_SHOT = {"Today there is more than one outstanding account.", "*shifts between several targets with a practised motion.*"},
+    SCORPID_STING = {"The scorpid teaches that a small sting can have large consequences.", "*sends a projectile flying and watches the reaction carefully.*"},
+    TRUESHOT_AURA = {"Steady hands and clear eyes. We know our craft.", "*looks to the companions and aligns the weapon with renewed confidence.*"},
+    FLARE = {"Darkness has used up its last excuse today.", "*follows the bright glow illuminating the surroundings.*"},
+    VIPER_STING = {"Some powers run dry more quietly than a stream in summer.", "*watches the quarry's changing posture after the shot.*"},
+    SNIPER_SHOT = {"Distance is no reason to hurry.", "*takes careful aim with a calm gaze and pauses for a moment.*"},
+    VOLLEY = {"Today the air is getting an unusual amount of company.", "*directs the ranged weapon toward the chosen area and follows the projectiles.*"},
+    SCATTER_SHOT = {"A little disorder gives me time to think.", "*delivers a surprising shot and readies the next movement.*"},
+    WING_CLIP = {"The next step will probably take a little longer.", "*delivers a brief melee strike and regains distance.*"},
+    MONGOOSE_BITE = {"The little mongoose does not wait for the great foe to finish.", "*dodges nimbly and answers with a brief countermove.*"},
+    COUNTERATTACK = {"Thank you for the opportunity. I shall not waste it.", "*uses the brief opening for a resolute counterstrike.*"},
+    LACERATE = {"Even in close combat, the hunt needs a clear head.", "*guides the melee weapon through a controlled arc.*"},
+    STRIDER_KICK = {"That was a greeting from the tallstrider school.", "*delivers a quick kick and immediately regains firm footing.*"},
+}
+for key,lines in pairs(remaining) do
+    local entry = assert(root.texts[key],key)
+    append(assert(entry.gruppe,key),lines)
+    local meta = addon.hunterSpellbook[key]
+    if entry.ziel and meta and (meta.mode == "ENEMY" or meta.mode == "PET" or meta.mode == "TARGET") then append(entry.ziel,lines) end
+end
+local campVoices = {
+    WEAPON = {"Good equipment requires care, not admiration.", "*checks the ranged weapon's fittings and ammunition.*"},
+    CAMP = {"The best hunting story is told after the meal.", "*sits beside the campfire and takes out a piece of leather to mend.*"},
+    PROVISIONS = {"A carefully packed bag is a much underrated talent.", "*sorts the supplies and checks the seams of the leather pouch.*"},
+    TROPHY = {"A trophy should recall the hunt, not replace the next one.", "*studies a piece of worked leather and smooths an edge.*"},
+    TRACKING = {"The earth writes no reports. That is why I must look for myself.", "*studies the traces at the edge of the path thoughtfully.*"},
+    WATCH = {"When I hear something unfamiliar, I listen a little longer.", "*pauses at the edge of camp and listens without waking the others.*"},
+    WILDERNESS = {"The forest does not need me. I need the forest.", "*steps carefully over a fallen branch and surveys the surroundings.*"},
+    TRAVEL = {"The map promises a short road. My feet disagree.", "*checks the leather straps on the pack and studies the next waymark.*"},
+    WEATHER = {"Weather is the one hunting talent no trainer can improve.", "*adjusts the hood and studies the clouds.*"},
+    BOW = {"A good bowstring and a calm mind go together.", "*examines the bowstring and carefully returns an arrow.*"},
+    FIREARM = {"The barrel should be clean. The hunting story may be embellished.", "*wipes the firearm with a cloth and checks the equipment.*"},
+}
+for key,lines in pairs(campVoices) do append(assert(root.ambient[key],key),lines) end
