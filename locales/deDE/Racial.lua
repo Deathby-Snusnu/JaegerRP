@@ -58,17 +58,17 @@ addon.localeData.deDE.racial = {
                 "Die Natur kennt viele Gifte, %s. Ihr lernt eines davon kennen.",
                 "Ein einziger Treffer genügt, %s. Der Rest ist Geduld.",
                 "Selbst die kleinste Schlange vermag einen Riesen zu Fall zu bringen, %s.",
-                "Elune möge Euch gnädig sein, %s. Mein Pfeil wird es nicht.",
+                "Elune möge Euch gnädig sein, %s. Mein Geschoss wird es nicht.",
                 "*nimmt %s lautlos ins Visier und lässt ein vergiftetes Geschoss fliegen.*",
                 "*beobachtet regungslos, wie das Gift bei %s seine Wirkung entfaltet.*",
-                "*spannt die Sehne und richtet einen mit Schlangengift präparierten Pfeil auf %s.*",
+                "*richtet die Fernkampfwaffe auf %s und beobachtet die Flugbahn des Geschosses.*",
             },
             gruppe = {
                 "Die Schlange schlägt nur einmal zu. Danach wartet sie.",
                 "Nicht jeder Feind fällt durch die Wunde. Manche fallen durch das, was folgt.",
                 "Die Natur lehrt Geduld. Das Gift belohnt sie.",
-                "*prüft sorgfältig die Spitze eines vergifteten Pfeils.*",
-                "*senkt den Bogen und beobachtet schweigend die Wirkung des Giftes.*",
+                "*prüft die Fernkampfwaffe und hält das nächste Geschoss bereit.*",
+                "*senkt die Fernkampfwaffe und beobachtet schweigend die Wirkung des Giftes.*",
             },
         },
     
@@ -187,7 +187,7 @@ local additions = {
     Dwarf = {
         HUNTERS_MARK = {
             "Der Wind steht quer. Trotzdem seh ich Euch. Was sagt das über Eure Deckung?",
-            "*legt das Gewehr auf einen Felsvorsprung und beobachtet den Hang durch die Visierung.*",
+            "*beobachtet den Hang von einem Felsvorsprung aus und hält die Fernkampfwaffe bereit.*",
         },
         TRACKING = {
             "Das ist kein Reh. Zu tief eingedrückt, zu breit im Schritt.",

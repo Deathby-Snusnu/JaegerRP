@@ -6,7 +6,7 @@ addon.localeData.frFR.racialVoices = {
         MM = {"Par ma barbe ! ", "Un nain sait viser juste. "},
         SV = {"Pierre et acier ! ", "Je tiendrai la ligne. "},
         BT = {"La patience est plus dure que le granit. ", "Abandonner ? Pas avec cette barbe. "},
-        actions = {"vérifie sa lourde ceinture et ", "tapote son carquois et"},
+        actions = {"vérifie sa lourde ceinture et ", "vérifie ses munitions et"},
     },
     Human = { BM = {"La confiance mène plus loin que les ordres. ", "Même la garde a besoin d'amis. "},
         MM = {"Pour nos compagnons ! ", "Gardons les yeux clairs sur le retour. "},

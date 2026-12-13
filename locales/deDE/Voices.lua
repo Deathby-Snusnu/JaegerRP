@@ -7,7 +7,7 @@ addon.localeData.deDE.racialVoices = {
         MM = {"Bei meinem Bart! ", "Ein Zwerg kennt sein Handwerk. "},
         SV = {"Stein und Stahl! ", "Den Rücken halte ich frei. "},
         BT = {"Geduld ist härter als Granit. ", "Aufgeben? Nicht mit diesem Bart. "},
-        actions = {"prüft den Sitz seines Gürtels und ", "klopft auf den Köcher und"},
+        actions = {"prüft den Sitz des Gürtels und ", "prüft die Munition und"},
     },
     Human = {
         BM = {"Vertrauen trägt weiter als Befehle. ", "Auch Wachen brauchen Freunde. "},

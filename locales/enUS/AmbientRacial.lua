@@ -13,9 +13,9 @@ addon.localeData.enUS.ambientRacial = {
             "*checks whether there is enough wood for a proper campfire.*",
         },
         PET = {
-            "OldSooty, that sausage is for after the hunt!",
-            "*gives his companion a stern look but cannot hide a grin.*",
-            "One loyal bear is worth ten unreliable companions.",
+            "My friend, that sausage is for after the hunt!",
+            "*gives the companion a stern look but cannot hide a grin.*",
+            "One loyal companion is worth ten unreliable traveling partners.",
         },
     },
     NightElf = {

@@ -16,7 +16,7 @@ addon.localeData.frFR.racial = {
         HUNTERS_MARK = {ziel={"La foret vous a vu, %s. Moi aussi desormais.","Meme l ombre de la lune ne vous cachera pas de la chasse, %s.","*marque la position de %s d un signe silencieux dans la terre humide.*"},gruppe={"Le vent porte leur odeur. La cible est marquee.","*indique silencieusement la cible sans troubler les sous-bois.*"}},
         TRACKING = {ziel={"La foret n a pas perdu votre piste, %s.","Chaque fougere pliee raconte quelque chose, %s.","*suit les signes presque invisibles laisses par %s entre racines et fougeres.*"},gruppe={"La foret revele qui trouble son chemin.","*lit la piste dans l herbe pliee et les feuilles deplacees.*"}},
     
-        SERPENT_STING = { ziel = { "Le plus petit croc de la forêt t'a trouvé, %s.", "Même le serpent patient sait choisir l'instant, %s.", "*pose une flèche empoisonnée sur la corde en visant %s.*" },
+        SERPENT_STING = { ziel = { "Le plus petit croc de la forêt t'a trouvé, %s.", "Même le serpent patient sait choisir l'instant, %s.", "*stabilise son arme à distance en visant %s.*" },
             gruppe = { "Le serpent frappe une fois. Puis il attend.", "Le venin récompense la patience, pas la colère.", "*examine une pointe enduite de poison de la forêt.*", "*détend la corde et observe l'effet depuis les fourrés.*" },
         },
     
@@ -26,7 +26,7 @@ addon.localeData.frFR.racial = {
                 "Un chasseur ne connaît pas seulement la distance, %s!",
                 "La nature sauvage nous enseigne aussi l'art du combat rapproché, %s.",
             },
-            gruppe = { "Un chasseur acculé garde ses griffes.", "La chasse ne s'arrête pas quand l'ennemi s'approche.", "*pose son arc et saisit son arme de mêlée à deux mains.*", "*adopte une garde stable sous les branches.*" },
+            gruppe = { "Un chasseur acculé garde ses griffes.", "La chasse ne s'arrête pas quand l'ennemi s'approche.", "*pose son arme à distance et saisit son arme de mêlée.*", "*adopte une garde stable sous les branches.*" },
         },
     },
     Orc = {

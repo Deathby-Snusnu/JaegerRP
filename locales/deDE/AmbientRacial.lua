@@ -13,9 +13,9 @@ addon.localeData.deDE.ambientRacial = {
             "Ein Zwerg prueft erst das Wetter und dann den Bierbestand.",
         },
         PET = {
-            "OldSooty, die Wurst ist fuer nach der Jagd!",
-            "*mustert seinen Gefaehrten streng, kann sich ein Grinsen aber nicht verkneifen.*",
-            "Ein treuer Baer ist besser als zehn windige Weggefaehrten.",
+            "Mein Freund, die Wurst ist für nach der Jagd!",
+            "*mustert den Gefährten streng, kann sich ein Grinsen aber nicht verkneifen.*",
+            "Ein treuer Gefährte ist besser als zehn windige Weggefährten.",
         },
     },
     NightElf = {

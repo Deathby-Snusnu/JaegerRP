@@ -13,9 +13,9 @@ addon.localeData.frFR.ambientRacial = {
             "*verifie s'il reste assez de bois pour un vrai feu de camp.*",
         },
         PET = {
-            "OldSooty, cette saucisse est pour apres la chasse !",
+            "Mon ami, cette saucisse est pour après la chasse !",
             "*regarde severement son compagnon sans pouvoir retenir un sourire.*",
-            "Un ours fidele vaut mieux que dix compagnons peu fiables.",
+            "Un compagnon fidèle vaut mieux que dix partenaires de route peu fiables.",
         },
     },
     NightElf = {
