@@ -18,9 +18,6 @@ append(root.texts.AUTO_SHOT.gruppe, { "Ob Sehne oder Lauf: Entscheidend ist die 
 append(root.texts.BESTIAL_WRATH.gruppe, { "Wir kämpfen zusammen. Zeig ihnen, was in dir steckt!", "*hebt die Hand zum vertrauten Zeichen für den gemeinsamen Angriff.*" }, root.texts.BESTIAL_WRATH.ziel)
 local petLines = { "Mein Gefährte kennt die Wahrheit über mich. Er erzählt sie nur selten.", "*reicht dem Tier die Hand und wartet geduldig auf seine Reaktion.*" }
 append(root.ambient.PET, petLines)
-for _, pools in ipairs({ root.ambientRacial, root.ambientRacialExtra }) do
-    for _, race in pairs(pools) do append(race.PET, petLines) end
-end
 append(root.ambient.BOW, { "Eine gute Sehne singt nur, wenn die Hand nicht zittert.", "*prüft die Befiederung und legt den Pfeil behutsam zurück.*" })
 append(root.ambient.FIREARM, { "Pulver trocken, Mechanik sauber. Dann kann das Abenteuer beginnen.", "*kontrolliert den Verschluss und wischt Ruß von der Schusswaffe.*" })
 
@@ -72,4 +69,27 @@ for key, lines in pairs(individual) do
     if entry.ziel and meta and (meta.mode == "ENEMY" or meta.mode == "PET" or meta.mode == "TARGET") then
         append(entry.ziel,lines)
     end
+end
+
+-- Distinct ability and ambient pools for all existing voice profiles.
+local racialHunts = {
+    Dwarf = {CALL_PET={"Komm her. Der Weg ist noch lang und der Proviant noch nicht alle.", "*klopft auf den Proviantbeutel und pfeift vertraut.*"}, AIMED_SHOT={"Ein guter Schuss hält auch einer Prüfung am Amboss stand.", "*setzt die Stiefel fest auf und legt mit der Ruhe einer Schmiedearbeit an.*"}, MEND_PET={"Du hast mir oft den Rücken freigehalten. Jetzt bin ich dran.", "*nimmt eine saubere Binde aus der Ledertasche und kümmert sich um den Gefährten.*"}, PET={"Ein treuer Gefährte verdient seinen Anteil. Und manchmal meinen dazu.", "*öffnet den Proviantbeutel und wartet mit einem geduldigen Grinsen.*"}},
+    Human = {CALL_PET={"Komm zurück. Unsere Patrouille ist noch nicht beendet.", "*gibt ein klares Rufsignal und schaut den Weg entlang.*"}, AIMED_SHOT={"Die Übung auf dem Schießplatz zahlt sich heute aus.", "*richtet die Fernkampfwaffe mit eingeübter Haltung aus.*"}, MEND_PET={"Kein Mitglied der Patrouille bleibt unversorgt.", "*kniet ruhig neben dem Gefährten und prüft die Verletzungen.*"}, PET={"Ein guter Wachposten und ein guter Freund. Beides verdient Respekt.", "*legt eine Hand auf die Tasche und wartet auf den Gefährten.*"}},
+    NightElf = {CALL_PET={"Der Hain ruft uns weiter, mein Gefährte.", "*gibt einen leisen, vertrauten Ruf zwischen den Bäumen ab.*"}, AIMED_SHOT={"Ein stiller Augenblick zwischen zwei Blättern genügt.", "*wartet reglos, bis sich die Bewegung des Waldes beruhigt.*"}, MEND_PET={"Möge Elune uns Zeit schenken, die Wunde zu versorgen.", "*senkt sich behutsam neben das Tier und spricht mit leiser Stimme.*"}, PET={"Ein freier Gefährte ist ein Geschenk, kein Besitz.", "*lässt dem Tier Raum und beobachtet seine freiwillige Annäherung.*"}},
+    Orc = {CALL_PET={"Komm, Gefährte. Die Sippe zählt auf uns beide.", "*hebt die Faust zum vertrauten Zeichen und wartet.*"}, AIMED_SHOT={"Ein sicherer Treffer ist mehr wert als ein lauter Ruf.", "*stellt die Füße fest und richtet die Waffe ohne Hast aus.*"}, MEND_PET={"Du bist Teil meiner Sippe. Das ist keine leere Rede.", "*beugt sich entschlossen zum Gefährten und versorgt dessen Wunden.*"}, PET={"Treue misst man an gemeinsam getragenen Lasten.", "*teilt die Ration und wartet, bis der Gefährte bereit ist.*"}},
+    Tauren = {CALL_PET={"Die Erde trägt uns weiter. Komm, wir gehen gemeinsam.", "*senkt den Kopf und ruft das Tier in ruhigem Ton.*"}, AIMED_SHOT={"Die Ebene lehrt uns, auf den richtigen Augenblick zu warten.", "*spürt den Boden unter den Hufen und legt ruhig an.*"}, MEND_PET={"Die Erdenmutter möge dir Kraft schenken, während ich mich kümmere.", "*kniet mit behutsamen Bewegungen neben dem Gefährten nieder.*"}, PET={"Wir gehen verschiedene Schritte, aber wir gehören zum selben Kreis.", "*hält dem Tier die offene Hand hin und wartet still.*"}},
+    Troll = {CALL_PET={"Heh, komm zurück. Die Loa haben noch einen Weg für uns.", "*pfeift einen kurzen Rhythmus und lauscht auf die Antwort.*"}, AIMED_SHOT={"Der richtige Augenblick hat seinen eigenen Trommelschlag.", "*hält die Waffe ruhig und wartet einen gedachten Takt ab.*"}, MEND_PET={"Die Loa haben uns beide nicht umsonst so weit gebracht.", "*murmelt einen leisen Wunsch und versorgt den Gefährten.*"}, PET={"Manche Gefährten kennen den Rhythmus besser als ich.", "*summt eine kurze Tonfolge und schaut dem Tier vergnügt zu.*"}},
+    SkyborneHighOrder = {CALL_PET={"Die Ordnung unseres Weges ist erst vollständig, wenn wir beide da sind.", "*zeichnet ein präzises Rufzeichen in die Luft und wartet.*"}, AIMED_SHOT={"Der Wind liefert die Frage. Die ruhige Haltung liefert die Antwort.", "*richtet die Haltung in einer ruhigen, ausgewogenen Bewegung aus.*"}, MEND_PET={"Verantwortung für einen Gefährten beginnt mit Aufmerksamkeit.", "*ordnet das Verbandszeug sorgfältig und versorgt den Gefährten behutsam.*"}, PET={"Vertrauen wächst nicht durch Vorschriften, sondern durch Beständigkeit.", "*legt die Ausrüstung beiseite und schenkt dem Tier ungeteilte Aufmerksamkeit.*"}},
+    SkyborneWindshaper = {CALL_PET={"Komm, der nächste Wind wartet nicht auf uns.", "*pfeift in die Brise und sucht mit den Augen nach dem Gefährten.*"}, AIMED_SHOT={"Eine Böe ist eine Einladung, den Augenblick neu zu wählen.", "*wartet, bis die Böe nachlässt, und richtet die Waffe geschmeidig aus.*"}, MEND_PET={"Wir haben noch viele freie Wege vor uns. Erst wirst du wieder fit.", "*lässt die Brise über die Hände streichen und wendet sich dem Gefährten zu.*"}, PET={"Ein Gefährte, der freiwillig bleibt, ist die schönste Form von Freiheit.", "*wartet mit offener Haltung, während das Tier die Umgebung erkundet.*"}},
+    Skyborne = {CALL_PET={"Unter demselben Himmel finden wir einander wieder.", "*hebt die Hand zu einem vertrauten Signal gegen den Himmel.*"}, AIMED_SHOT={"Ein klarer Horizont und ein ruhiger Atemzug.", "*richtet den Blick über die offene Weite und nimmt sorgfältig Maß.*"}, MEND_PET={"Der Himmel bleibt, auch wenn wir eine Weile rasten müssen.", "*kniet neben dem Gefährten und arbeitet mit ruhigen Händen.*"}, PET={"Manche Reisen sind gerade wegen ihrer Gesellschaft schön.", "*blickt kurz zum Himmel und schenkt dem Tier einen ruhigen Augenblick.*"}},
+}
+for race, voices in pairs(racialHunts) do
+    root.racial[race] = root.racial[race] or {}
+    for _,key in ipairs({"CALL_PET","AIMED_SHOT","MEND_PET"}) do
+        local entry = root.racial[race][key] or {gruppe={}}
+        root.racial[race][key] = entry
+        append(entry.gruppe,voices[key])
+    end
+    local pool = (root.ambientRacial[race] or {}).PET or assert(root.ambientRacialExtra[race].PET,race)
+    append(pool,voices.PET)
 end

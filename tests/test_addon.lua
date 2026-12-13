@@ -673,7 +673,7 @@ for _, lang in ipairs({"deDE", "enUS", "frFR"}) do
     math.random = voiceRandom
 end
 
--- Generic pet additions are also available through each selected racial pool.
+-- Authored racial pet additions are selected instead of generic copies.
 for _, entry in ipairs(races) do
     local hunter = newClient({race=entry[1], raceId=entry[3], faction=entry[4]})
     for _, lang in ipairs({"deDE", "enUS", "frFR"}) do
@@ -684,8 +684,11 @@ for _, entry in ipairs(races) do
         local generic = data.ambient.PET
         for offset = 0, 1 do
             math.random = function(n) return n - offset end
-            check(hunter.addon.BuildAmbient("PET") == generic[#generic - offset],
+            local line = hunter.addon.BuildAmbient("PET")
+            check(line == pool[#pool - offset],
                 lang .. " racial expanded pet ambient " .. entry[2])
+            check(line ~= generic[#generic - offset],
+                lang .. " racial pet voice is distinct " .. entry[2])
         end
         math.random = function() return 1 end
         check(hunter.addon.BuildAmbient("PET") == pool[1],

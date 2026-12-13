@@ -1,6 +1,6 @@
 ## Aktueller Quellstand: Version `0.7.0`
 
-Erste redaktionelle Inhaltswelle: 38 Zauberbuchschlüssel mit neuen individuellen Dialogen und Emotes in allen drei Sprachen, keine neuen Spell-IDs oder Cast-Zuordnungen. Allgemeine neue Texte berücksichtigen Bögen, Armbrüste und Schusswaffen. Keine neuen Events, keine Änderung an SavedVariables oder Zielauflösung. Ingame-Abnahme offen.
+Erste redaktionelle Inhaltswelle: 38 Zauberbuchschlüssel mit neuen individuellen Dialogen und Emotes in allen drei Sprachen, keine neuen Spell-IDs oder Cast-Zuordnungen. Alle neun vorhandenen Volksprofile (inklusive neutralem Skyborne-Fallback) erhalten individuelle CALL_PET, AIMED_SHOT, MEND_PET und PET-Ambient-Paare. Allgemeine neue Texte berücksichtigen Bögen, Armbrüste und Schusswaffen. Keine neuen Events, keine Änderung an SavedVariables oder Zielauflösung. Ingame-Abnahme offen.
 
 ## Historischer Quellstand: Version `0.6.2`
 

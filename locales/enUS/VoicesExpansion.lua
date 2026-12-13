@@ -18,9 +18,6 @@ append(root.texts.AUTO_SHOT.gruppe, { "Bowstring or barrel, the steady hand matt
 append(root.texts.BESTIAL_WRATH.gruppe, { "We fight together. Show them what you can do!", "*raises a hand in the familiar signal for a joint attack.*" }, root.texts.BESTIAL_WRATH.ziel)
 local petLines = { "My companion knows the truth about me. Rarely tells it, though.", "*offers a hand to the animal and patiently waits for a response.*" }
 append(root.ambient.PET, petLines)
-for _, pools in ipairs({ root.ambientRacial, root.ambientRacialExtra }) do
-    for _, race in pairs(pools) do append(race.PET, petLines) end
-end
 append(root.ambient.BOW, { "A good bowstring sings only for a steady hand.", "*checks the fletching and carefully returns the arrow.*" })
 append(root.ambient.FIREARM, { "Keep powder dry and the mechanism clean. Then adventure can begin.", "*checks the breech and wipes soot from the firearm.*" })
 
@@ -72,4 +69,27 @@ for key, lines in pairs(individual) do
     if entry.ziel and meta and (meta.mode == "ENEMY" or meta.mode == "PET" or meta.mode == "TARGET") then
         append(entry.ziel,lines)
     end
+end
+
+-- Distinct ability and ambient pools for all existing voice profiles.
+local racialHunts = {
+    Dwarf = {CALL_PET={"Come along. The road is long and provisions have not run out yet.", "*pats the provision pouch and whistles a familiar call.*"}, AIMED_SHOT={"A good shot can withstand scrutiny at the anvil.", "*plants the boots firmly and takes aim with a smith's composure.*"}, MEND_PET={"You have watched my back often. Now it is my turn.", "*takes a clean bandage from a leather pouch and tends the companion.*"}, PET={"A loyal companion deserves a share. And sometimes mine as well.", "*opens the provision pouch and waits with a patient grin.*"}},
+    Human = {CALL_PET={"Come back. Our patrol is not finished yet.", "*gives a clear call signal and looks down the road.*"}, AIMED_SHOT={"Practice at the range pays off today.", "*aligns the ranged weapon with a practised stance.*"}, MEND_PET={"No member of the patrol goes untended.", "*kneels calmly beside the companion and checks the injuries.*"}, PET={"A fine watchkeeper and a fine friend. Both deserve respect.", "*rests a hand on the pouch and waits for the companion.*"}},
+    NightElf = {CALL_PET={"The grove calls us onward, my companion.", "*gives a quiet familiar call among the trees.*"}, AIMED_SHOT={"A quiet moment between two leaves is enough.", "*waits motionless until the movement of the forest settles.*"}, MEND_PET={"May Elune grant us time to tend the wound.", "*lowers gently beside the animal and speaks softly.*"}, PET={"A free companion is a gift, not a possession.", "*gives the animal space and watches it approach of its own accord.*"}},
+    Orc = {CALL_PET={"Come, companion. The clan counts on us both.", "*raises a fist in the familiar signal and waits.*"}, AIMED_SHOT={"A sure hit is worth more than a loud cry.", "*plants the feet and aligns the weapon without haste.*"}, MEND_PET={"You are part of my clan. Those are no empty words.", "*bends resolutely toward the companion and tends the wounds.*"}, PET={"Loyalty is measured in shared burdens.", "*shares the ration and waits until the companion is ready.*"}},
+    Tauren = {CALL_PET={"The earth carries us onward. Come, we travel together.", "*lowers the head and calls the animal in a calm voice.*"}, AIMED_SHOT={"The plains teach us to wait for the right moment.", "*feels the earth beneath the hooves and takes calm aim.*"}, MEND_PET={"May the Earth Mother lend you strength while I tend you.", "*kneels beside the companion with gentle movements.*"}, PET={"Our steps differ, but we belong to the same circle.", "*offers an open hand to the animal and waits quietly.*"}},
+    Troll = {CALL_PET={"Hey, come back. The loa have another road for us.", "*whistles a short rhythm and listens for a response.*"}, AIMED_SHOT={"The right moment has its own drumbeat.", "*steadies the weapon and waits for an imagined beat.*"}, MEND_PET={"The loa did not bring us both this far for nothing.", "*murmurs a quiet wish and tends the companion.*"}, PET={"Some companions know the rhythm better than I do.", "*hums a brief tune and watches the animal with amusement.*"}},
+    SkyborneHighOrder = {CALL_PET={"Our journey is not in order until we are both here.", "*traces a precise calling signal in the air and waits.*"}, AIMED_SHOT={"The wind supplies the question. A steady stance supplies the answer.", "*adjusts the stance in a calm balanced motion.*"}, MEND_PET={"Responsibility for a companion begins with attention.", "*arranges the bandages neatly and tends the companion gently.*"}, PET={"Trust grows through constancy, not regulations.", "*sets the equipment aside and gives the animal undivided attention.*"}},
+    SkyborneWindshaper = {CALL_PET={"Come, the next wind will not wait for us.", "*whistles into the breeze and looks for the companion.*"}, AIMED_SHOT={"A gust is an invitation to choose the moment anew.", "*waits for the gust to ease and smoothly aligns the weapon.*"}, MEND_PET={"Many open roads await us. First you must recover.", "*lets the breeze brush the hands and turns toward the companion.*"}, PET={"A companion who stays freely is the finest kind of freedom.", "*waits with an open stance while the animal explores.*"}},
+    Skyborne = {CALL_PET={"Under the same sky we find each other again.", "*raises a hand in a familiar signal against the sky.*"}, AIMED_SHOT={"A clear horizon and a calm breath.", "*looks across the open expanse and takes careful aim.*"}, MEND_PET={"The sky remains even if we must rest a while.", "*kneels beside the companion and works with steady hands.*"}, PET={"Some journeys are beautiful precisely because of the company.", "*glances at the sky and gives the animal a quiet moment.*"}},
+}
+for race, voices in pairs(racialHunts) do
+    root.racial[race] = root.racial[race] or {}
+    for _,key in ipairs({"CALL_PET","AIMED_SHOT","MEND_PET"}) do
+        local entry = root.racial[race][key] or {gruppe={}}
+        root.racial[race][key] = entry
+        append(entry.gruppe,voices[key])
+    end
+    local pool = (root.ambientRacial[race] or {}).PET or assert(root.ambientRacialExtra[race].PET,race)
+    append(pool,voices.PET)
 end
