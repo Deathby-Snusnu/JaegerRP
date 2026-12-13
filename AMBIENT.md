@@ -31,7 +31,9 @@ In Kämpfen kann Ambient unabhängig deaktiviert werden.
 Reihenfolge für Kategorie und Sprache: vorhandener Rassentext aus
 `AmbientRacial.lua`, zusätzliche Volkstexte aus `AmbientRacialExtra.lua`,
 deutsche Rassentexte als Fallback und schließlich die allgemeinen Ambient-
-Texte in der gewählten Sprache (notfalls Deutsch). Allgemeine Ambient-Texte
+Texte in der gewählten Sprache (notfalls Deutsch). Für `CAMP`, `TRACKING`,
+`WATCH` und `WEATHER` stehen Rassentexte und allgemeine Texte gemeinsam zur
+Auswahl. Allgemeine Ambient-Texte
 werden im kulturspezifischen Ton formuliert, ohne Namensersetzung.
 
 `*...*` markiert `/me`-Handlungen; gesprochene Texte verwenden den
