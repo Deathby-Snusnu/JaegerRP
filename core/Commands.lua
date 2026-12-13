@@ -257,7 +257,7 @@ function addon.HandleCommand(message)
     elseif command == "status" and argument == "" then
         addon.CommandStatus()
     elseif command == "debug" and argument == "" then
-        addon.CommandDebug("HUNTER", "0.6.2")
+        addon.CommandDebug("HUNTER", "0.7.0")
     elseif command == "chance" or command == "cooldown" then
         HandleNumber(command, argument)
     elseif command == "ambient" then

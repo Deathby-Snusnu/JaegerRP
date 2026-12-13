@@ -2,7 +2,12 @@
 
 Aenderungen an JaegerRP werden in dieser Datei dokumentiert.
 
-## Aktueller Quellstand: 0.6.2 (unveröffentlicht)
+## Aktueller Quellstand: 0.7.0 (unveröffentlicht)
+
+- 38 Zauberbuchschlüssel mit zwei individuellen Originalvarianten pro Sprache vertieft; vorhandene 58 Zauberbuch-Einträge und sämtliche manuellen Schlüssel erhalten.
+- Keine neuen Events, Spell-IDs oder Änderungen an Zielauflösung, persönlichen Texten und SavedVariables.
+
+## Historischer Quellstand: 0.6.2 (unveröffentlicht)
 
 - Version `0.6.2` entspricht der TOC.
 - Gemeinsame Konsolenhilfe, Status, Debug, Rassentextchance und lesende Abfragen. Keine Änderung der Textpools oder SavedVariables.
