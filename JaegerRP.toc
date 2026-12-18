@@ -1,12 +1,13 @@
 ## Interface: 16001
-## Title: Jaeger RP
+## Title: JaegerRP
 ## Notes: Rollenspieltexte fuer Jaeger und ihre Begleiter
 ## Author: Hannes
-## Version: 0.7.0
+## Version: 0.7.1
 ## SavedVariablesPerCharacter: JaegerRP_CharacterDB
 ## OptionalDeps: RPChatMod
 
 config\Settings.lua
+core\Console.lua
 data\Spellbook.lua
 locales\Init.lua
 locales\deDE\Texts.lua

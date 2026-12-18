@@ -30,8 +30,8 @@ function addon.GetPlayerRaceToken()
     return raceToken
 end
 
-function addon.Notify(message)
-    print("|cffffcc00Jaeger RP:|r " .. message)
+function addon.Notify(message, level)
+    addon.Console.Notify(message, level)
 end
 
 function addon.ValidNumber(value, maximum)
@@ -41,7 +41,7 @@ end
 
 function addon.InitializeDatabase()
     if JaegerRP_CharacterDB ~= nil and type(JaegerRP_CharacterDB) ~= "table" then
-        addon.Notify("Ungueltige gespeicherte Einstellungen; Standardwerte werden geladen.")
+        addon.Notify("Ungueltige gespeicherte Einstellungen; Standardwerte werden geladen.", "warning")
         JaegerRP_CharacterDB = nil
     end
     JaegerRP_CharacterDB = JaegerRP_CharacterDB or {}
@@ -49,7 +49,7 @@ function addon.InitializeDatabase()
     for _, key in ipairs({ "textChance", "racialTextChance", "cooldown" }) do
         local maximum = (key == "textChance" or key == "racialTextChance") and 100 or 3600
         if db[key] ~= nil and not addon.ValidNumber(db[key], maximum) then
-            addon.Notify("Ungueltiger Wert fuer " .. key .. "; Standardwert wird geladen.")
+            addon.Notify("Ungueltiger Wert fuer " .. key .. "; Standardwert wird geladen.", "warning")
             db[key] = nil
         end
         if db[key] == nil then
@@ -57,17 +57,17 @@ function addon.InitializeDatabase()
         end
     end
     if db.chatChannel ~= nil and not addon.channels[db.chatChannel] then
-        addon.Notify("Ungueltiger Chatkanal; Standardkanal wird geladen.")
+        addon.Notify("Ungueltiger Chatkanal; Standardkanal wird geladen.", "warning")
         db.chatChannel = nil
     end
     db.chatChannel = db.chatChannel or addon.defaults.chatChannel
     if db.personalTexts ~= nil and type(db.personalTexts) ~= "table" then
-        addon.Notify("Ungueltige eigene Texte; Textsammlung wird zurueckgesetzt.")
+        addon.Notify("Ungueltige eigene Texte; Textsammlung wird zurueckgesetzt.", "warning")
         db.personalTexts = nil
     end
     db.personalTexts = db.personalTexts or {}
     if db.outputLanguage ~= nil and not addon.outputLanguages[db.outputLanguage] then
-        addon.Notify("Ungueltige Ausgabesprache; Deutsch wird verwendet.")
+        addon.Notify("Ungueltige Ausgabesprache; Deutsch wird verwendet.", "warning")
         db.outputLanguage = nil
     end
     db.outputLanguage = db.outputLanguage or addon.defaults.outputLanguage

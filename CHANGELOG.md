@@ -1,8 +1,12 @@
+## Aktueller Quellstand: 0.7.1 (unveröffentlicht)
+
+Einheitliche lokale Lade-, Hilfe- und Statusmeldungen (RPAddOns #30). Eine Login-Zeile mit TOC-Version (moderne/Legacy-API, sonst ?), Klassenfarbe, geladen/inaktiv und tatsächlichem Hilfebefehl. DE/EN/FR für Login und gemeinsame Status-/Debug-Texte nach Client-Sprache; RP-Ausgabesprache unabhängig. Standalone-Helfer, keine neue Abhängigkeit oder Änderung an Chatversand, RP-Texten, SavedVariables oder Makros. Ältere individuelle Diagnose-/Fehlermeldungen bleiben in ihrer bisherigen Sprache. Prüfen im Live-Client steht aus.
+
 # Changelog
 
 Aenderungen an JaegerRP werden in dieser Datei dokumentiert.
 
-## Aktueller Quellstand: 0.7.0 (unveröffentlicht)
+## Historischer Quellstand: 0.7.0 (unveröffentlicht)
 
 - Alle 58 Zauberbuchschlüssel mit zwei individuellen Originalvarianten pro Sprache vertieft; vorhandene 58 Zauberbuch-Einträge und sämtliche manuellen Schlüssel erhalten.
 - Neun vorhandene Volksprofile mit jeweils drei neuen Fähigkeitspaaren (CALL_PET, AIMED_SHOT, MEND_PET) sowie individuellen PET-Ambient-Paaren. Allgemeines PET-Motiv bleibt im allgemeinen Pool statt in alle Rassenpools kopiert zu werden.
