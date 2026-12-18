@@ -92,7 +92,7 @@ if profile[3] then
         f(name,addon)
         addon.CommandDebug(profile[3])
         local all=table.concat(messages,"\n")
-        assert(all:find(values[2],1,true) and all:find(values[3],1,true),all)
+        assert(all:find(values[2] .. "deDE | ",1,true) and all:find(values[3],1,true),all)
         assert(all:find("Version=9.8.7",1,true),all)
         assert(addon.db.outputLanguage=="deDE", "UI locale changed RP language")
         addon.CommandHelp(profile[1]:match("^%S+"))
