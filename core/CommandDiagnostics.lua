@@ -46,8 +46,9 @@ function addon.CommandStatus()
     if addon.Console.ClassMatches() == false then
         status = status .. L(" | RP inaktiv (andere Klasse)", " | RP inactive (other class)", " | RP inactif (autre classe)")
     end
-    addon.Notify("Status: " .. status)
-    addon.Notify(L("Chance: ", "Chance: ", "Chance : ") .. tostring(db.textChance) .. "% | Cooldown: " ..
+    addon.Notify(L("Status: ", "Status: ", "État : ") .. status)
+    addon.Notify(L("Chance: ", "Chance: ", "Chance : ") .. tostring(db.textChance) .. "%" ..
+        L(" | Cooldown: ", " | Cooldown: ", " | Temps de recharge : ") ..
         tostring(db.cooldown) .. "s" .. L(" | Rest: ", " | Remaining: ", " | Reste : ") .. remaining() ..
         L(" | Volkstexte: ", " | Racial texts: ", " | Textes raciaux : ") .. tostring(db.racialTextChance) .. "%")
     addon.Notify(L("Sprache: ", "Language: ", "Langue : ") .. tostring(language()) ..
