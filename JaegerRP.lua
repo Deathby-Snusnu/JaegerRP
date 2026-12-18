@@ -53,8 +53,5 @@ eventFrame:SetScript("OnEvent", function()
     addon.isHunter = class == "HUNTER"
     addon.ready = true
     addon.StartAmbientSystem()
-    addon.Notify("geladen. Befehle: /jrp und /jaegerrp.")
-    if not addon.isHunter then
-        addon.Notify("Kein Jaeger: Einstellungen verfuegbar, RP-Ausgabe deaktiviert.")
-    end
+    addon.Console.Login()
 end)

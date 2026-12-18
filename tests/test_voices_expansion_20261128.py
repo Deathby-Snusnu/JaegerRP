@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 LANGS = ("deDE", "enUS", "frFR")
 SPELLS = ["MEND_PET","CALL_PET","SERPENT_STING","AUTO_SHOT","BESTIAL_WRATH"]
 AMBIENT = ["PET","BOW","FIREARM"]
-VERSION = "0.7.0"
+VERSION = "0.7.1"
 
 class ExpandedVoices(unittest.TestCase):
     def test_toc_load_order(self):

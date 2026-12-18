@@ -112,7 +112,7 @@ function addon.SendText(text)
     end
 
     if #message > 255 or message:find("[\r\n]") or message:find("|", 1, true) then
-        addon.Notify("Text nicht gesendet: maximal 255 Bytes, keine Zeilenumbrueche oder Chat-Markierungen.")
+        addon.Notify("Text nicht gesendet: maximal 255 Bytes, keine Zeilenumbrueche oder Chat-Markierungen.", "error")
         return false
     end
 
@@ -122,7 +122,7 @@ function addon.SendText(text)
     end
 
     if not C_ChatInfo or type(C_ChatInfo.SendChatMessage) ~= "function" then
-        addon.Notify("Dieser Client stellt keine unterstuetzte Chat-API bereit.")
+        addon.Notify("Dieser Client stellt keine unterstuetzte Chat-API bereit.", "error")
         return false
     end
 

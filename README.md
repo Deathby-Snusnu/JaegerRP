@@ -1,4 +1,8 @@
-## Aktueller Quellstand: Version `0.7.0`
+## Aktueller Quellstand: 0.7.1 (unveröffentlicht)
+
+Einheitliche lokale Lade-, Hilfe- und Statusmeldungen (RPAddOns #30). Eine Login-Zeile mit TOC-Version (moderne/Legacy-API, sonst ?), Klassenfarbe, geladen/inaktiv und tatsächlichem Hilfebefehl. DE/EN/FR für Login und gemeinsame Status-/Debug-Texte nach Client-Sprache; RP-Ausgabesprache unabhängig. Standalone-Helfer, keine neue Abhängigkeit oder Änderung an Chatversand, RP-Texten, SavedVariables oder Makros. Ältere individuelle Diagnose-/Fehlermeldungen bleiben in ihrer bisherigen Sprache. Prüfen im Live-Client steht aus.
+
+## Historischer Quellstand: Version `0.7.0`
 
 Erste redaktionelle Inhaltswelle: 58 Zauberbuchschlüssel mit neuen individuellen Dialogen und Emotes in allen drei Sprachen, keine neuen Spell-IDs oder Cast-Zuordnungen. Alle neun vorhandenen Volksprofile (inklusive neutralem Skyborne-Fallback) erhalten individuelle CALL_PET, AIMED_SHOT, MEND_PET und PET-Ambient-Paare. Allgemeine neue Texte berücksichtigen Bögen, Armbrüste und Schusswaffen. Der fest codierte Begleitername OldSooty wurde aus dem allgemeinen Zwergen-Ambient entfernt; ausgewählte alte Rassen- und Fähigkeitentexte waffenneutral formuliert. Elf weitere Ambient-Kategorien vertieft, sechs vorhandene MusicRP-Pools um je ein Originalpaar erweitert. Keine neuen Events, keine Änderung an SavedVariables oder Zielauflösung. Ingame-Abnahme offen.
 

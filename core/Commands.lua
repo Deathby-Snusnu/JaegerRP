@@ -180,9 +180,9 @@ local function HandleLanguage(argument)
     local ok, reason = addon.SetOutputLanguage(language)
     if not ok then
         if reason == "not_loaded" then
-            addon.Notify("Sprachdateien fuer " .. language .. " wurden nicht geladen. Bitte AddOn-Dateien/TOC pruefen.")
+            addon.Notify("Sprachdateien fuer " .. language .. " wurden nicht geladen. Bitte AddOn-Dateien/TOC pruefen.", "error")
         else
-            addon.Notify("Sprache konnte nicht aktiviert werden.")
+            addon.Notify("Sprache konnte nicht aktiviert werden.", "error")
         end
         return
     end
@@ -257,7 +257,7 @@ function addon.HandleCommand(message)
     elseif command == "status" and argument == "" then
         addon.CommandStatus()
     elseif command == "debug" and argument == "" then
-        addon.CommandDebug("HUNTER", "0.7.0")
+        addon.CommandDebug("HUNTER")
     elseif command == "chance" or command == "cooldown" then
         HandleNumber(command, argument)
     elseif command == "ambient" then
