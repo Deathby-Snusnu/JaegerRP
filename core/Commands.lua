@@ -180,9 +180,9 @@ local function HandleLanguage(argument)
     local ok, reason = addon.SetOutputLanguage(language)
     if not ok then
         if reason == "not_loaded" then
-            addon.Notify("Sprachdateien fuer " .. language .. " wurden nicht geladen. Bitte AddOn-Dateien/TOC pruefen.")
+            addon.Notify("Sprachdateien fuer " .. language .. " wurden nicht geladen. Bitte AddOn-Dateien/TOC pruefen.", "error")
         else
-            addon.Notify("Sprache konnte nicht aktiviert werden.")
+            addon.Notify("Sprache konnte nicht aktiviert werden.", "error")
         end
         return
     end

@@ -1,7 +1,9 @@
 local files = {}
 local pathSeparator = package.config:sub(1, 1)
+local tocVersion
 
 for line in io.lines("JaegerRP.toc") do
+    tocVersion = tocVersion or line:match("^## Version:%s*(.-)%s*$")
     local file = line:match("^%s*(.-)%s*$")
     if file ~= "" and not file:find("^#") then
         files[#files + 1] = file:gsub("[/\\]", pathSeparator)
@@ -155,6 +157,25 @@ local function newClient(options)
     return state
 end
 
+check(tocVersion and tocVersion ~= "", "TOC version exists")
+for _, case in ipairs({
+    {class = "HUNTER", status = "|cffA6E3A1Geladen|r"},
+    {class = "MAGE", status = "|cffA6E3A1Geladen|r · |cffC0C0C0RP inaktiv (andere Klasse) · Einstellungen verfügbar|r"},
+}) do
+    local loginClient = newClient({class = case.class, db = {}, beforeLogin = true})
+    loginClient.env.GetLocale = function() return "deDE" end
+    loginClient.env.C_AddOns = {GetAddOnMetadata = function(name, key)
+        check(name == "JaegerRP" and key == "Version", "login requests TOC version")
+        return tocVersion
+    end}
+    loginClient.login()
+    loginClient.login()
+    check(#loginClient.notices == 1 and loginClient.notices[1] ==
+        "|cffABD473JaegerRP|r " .. tocVersion .. " | " .. case.status .. " | /jrp help",
+        case.class .. " login shows one local status message")
+    check(#loginClient.messages == 0, case.class .. " login sends no player chat")
+end
+
 -- Vor Login sicher.
 local client = newClient({ beforeLogin = true })
 check(not client.addon.TryText("HUNTERS_MARK"), "safe before login")
@@ -166,6 +187,25 @@ check(client.env.JaegerRP_CharacterDB.racialTextChance == 40, "default racial ch
 check(client.env.JaegerRP_CharacterDB.cooldown == 20, "default cooldown")
 check(client.env.JaegerRP_CharacterDB.chatChannel == "SAY", "default channel")
 check(client.env.JaegerRP == client.addon, "public API")
+
+local errorClient = newClient({noChat = true})
+check(not errorClient.addon.SendText("rejected|text"), "chat markup is rejected")
+check(errorClient.notices[#errorClient.notices] ==
+    "|cffABD473JaegerRP:|r |cffFF6060Text nicht gesendet: maximal 255 Bytes, keine Zeilenumbrueche oder Chat-Markierungen.|r",
+    "rejected text is an error")
+check(not errorClient.addon.SendText("valid text"), "missing chat API is rejected")
+check(errorClient.notices[#errorClient.notices] ==
+    "|cffABD473JaegerRP:|r |cffFF6060Dieser Client stellt keine unterstuetzte Chat-API bereit.|r",
+    "missing chat API is an error")
+for _, case in ipairs({
+    {reason = "not_loaded", message = "Sprachdateien fuer enUS wurden nicht geladen. Bitte AddOn-Dateien/TOC pruefen."},
+    {reason = "other", message = "Sprache konnte nicht aktiviert werden."},
+}) do
+    errorClient.addon.SetOutputLanguage = function() return false, case.reason end
+    errorClient.command("language enUS")
+    check(errorClient.notices[#errorClient.notices] == "|cffABD473JaegerRP:|r |cffFF6060" .. case.message .. "|r",
+        "failed language change is an error")
+end
 
 -- RPChatMod kann SAY/YELL eine gemeinsame Sprache vorgeben.
 local resolverCalls = {}
