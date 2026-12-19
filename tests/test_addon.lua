@@ -191,14 +191,14 @@ check(client.env.JaegerRP == client.addon, "public API")
 local errorClient = newClient({noChat = true})
 check(not errorClient.addon.SendText("rejected|text"), "chat markup is rejected")
 check(errorClient.notices[#errorClient.notices] ==
-    "|cffABD473JaegerRP:|r |cffFF6060Text nicht gesendet: maximal 255 Bytes, keine Zeilenumbrueche oder Chat-Markierungen.|r",
+    "|cffABD473JaegerRP:|r |cffFF6060Text nicht gesendet: maximal 255 Bytes, keine Zeilenumbrüche oder Chat-Markierungen.|r",
     "rejected text is an error")
 check(not errorClient.addon.SendText("valid text"), "missing chat API is rejected")
 check(errorClient.notices[#errorClient.notices] ==
-    "|cffABD473JaegerRP:|r |cffFF6060Dieser Client stellt keine unterstuetzte Chat-API bereit.|r",
+    "|cffABD473JaegerRP:|r |cffFF6060Dieser Client stellt keine unterstützte Chat-API bereit.|r",
     "missing chat API is an error")
 for _, case in ipairs({
-    {reason = "not_loaded", message = "Sprachdateien fuer enUS wurden nicht geladen. Bitte AddOn-Dateien/TOC pruefen."},
+    {reason = "not_loaded", message = "Sprachdateien für enUS wurden nicht geladen. Bitte AddOn-Dateien/TOC prüfen."},
     {reason = "other", message = "Sprache konnte nicht aktiviert werden."},
 }) do
     errorClient.addon.SetOutputLanguage = function() return false, case.reason end

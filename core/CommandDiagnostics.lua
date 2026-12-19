@@ -53,12 +53,12 @@ function addon.CommandStatus()
         L(" | Volkstexte: ", " | Racial texts: ", " | Textes raciaux : ") .. tostring(db.racialTextChance) .. "%")
     addon.Notify(L("Sprache: ", "Language: ", "Langue : ") .. tostring(language()) ..
         L(" | Kanal: ", " | Channel: ", " | Canal : ") .. tostring(db.chatChannel))
-    addon.Notify("Ambient: " .. flag(db.ambientEnabled) .. " | Chance: " ..
+    addon.Notify("Ambient: " .. flag(db.ambientEnabled) .. L(" | Chance: ", " | Chance: ", " | Chance : ") ..
         tostring(db.ambientChance) .. "%" .. L(" | Intervall: ", " | Interval: ", " | Intervalle : ") ..
         tostring(db.ambientMinInterval) .. "-" .. tostring(db.ambientMaxInterval) .. "s" ..
         L(" | Kampf: ", " | Combat: ", " | Combat : ") .. flag(db.ambientInCombat) ..
         L(" | Vorgemerkt ", " | Pending ", " | En attente ") .. pending())
-    addon.Notify("MusicRP: " .. flag(db.musicEnabled) .. " | Chance: " ..
+    addon.Notify(L("MusicRP: ", "MusicRP: ", "MusicRP : ") .. flag(db.musicEnabled) .. L(" | Chance: ", " | Chance: ", " | Chance : ") ..
         tostring(db.musicChance) .. "%" .. L(" | Persönliche Schlüssel: ", " | Personal keys: ", " | Clés personnelles : ") .. personalCount())
 end
 

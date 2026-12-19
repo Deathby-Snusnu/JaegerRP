@@ -7,21 +7,22 @@
 
 -- Login und globale oeffentliche API des AddOns.
 local _, addon = ...
+local L = addon.Console.L
 
 JaegerRP = addon
 addon.ready = false
 
 function addon.TryText(key)
     if not addon.ready then
-        addon.Notify("Noch nicht geladen. Bitte wartet auf PLAYER_LOGIN.")
+        addon.Notify(L("Noch nicht geladen. Bitte wartet auf PLAYER_LOGIN.", "Not loaded yet. Wait for PLAYER_LOGIN.", "Pas encore chargé. Attendez PLAYER_LOGIN."))
         return false
     end
     if not addon.isHunter then
-        addon.Notify("RP-Texte sind nur fuer Jaeger verfuegbar.")
+        addon.Notify(L("RP-Texte sind nur für Jäger verfügbar.", "RP texts are only available for hunters.", "Textes RP réservés aux chasseurs."))
         return false
     end
     if type(key) ~= "string" or key == "" then
-        addon.Notify("Benutzung: /jrp <textschluessel>. /jrp list zeigt alle Texte.")
+        addon.Notify(L("Benutzung: /jrp <textschlüssel>. /jrp list zeigt alle Texte.", "Usage: /jrp <key>. /jrp list lists all texts.", "Utilisation : /jrp <clé>. /jrp list affiche tous les textes."))
         return false
     end
 
@@ -29,7 +30,7 @@ function addon.TryText(key)
     key = key:upper()
     local text = addon.BuildText(key)
     if not text then
-        addon.Notify("Kein nutzbarer Text fuer " .. key .. " vorhanden.")
+        addon.Notify(L("Kein nutzbarer Text für ", "No usable text for ", "Aucun texte utilisable pour ") .. key .. L(" vorhanden.", " available.", " disponible."))
         return false
     end
     if not addon.CooldownReady() then
