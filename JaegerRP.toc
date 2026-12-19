@@ -2,7 +2,7 @@
 ## Title: JaegerRP
 ## Notes: Rollenspieltexte fuer Jaeger und ihre Begleiter
 ## Author: Hannes
-## Version: 0.7.1
+## Version: 0.7.2
 ## SavedVariablesPerCharacter: JaegerRP_CharacterDB
 ## OptionalDeps: RPChatMod
 
