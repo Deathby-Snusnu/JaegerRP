@@ -217,7 +217,7 @@ local function HandleAmbient(argument)
     elseif cmd ~= "status" then
         addon.Notify(L("ambient on|off, chance N, interval MIN MAX, combat on|off, test [KATEGORIE], status", "ambient on|off, chance N, interval MIN MAX, combat on|off, test [CATEGORY], status", "ambient on|off, chance N, interval MIN MAX, combat on|off, test [CATÉGORIE], status"));return
     end
-    addon.Notify(string.format(L("Ambient: %s | Chance: %d%% | Intervall: %d-%ds | Kampf: %s", "Ambient: %s | Chance: %d%% | Interval: %d-%ds | Combat: %s", "Ambiance : %s | Chance : %d%% | Intervalle : %d-%ds | Combat : %s"), addon.db.ambientEnabled and "on" or "off", addon.db.ambientChance, addon.db.ambientMinInterval, addon.db.ambientMaxInterval, addon.db.ambientInCombat and "on" or "off"))
+    addon.Notify(string.format(L("Ambient: %s | Chance: %d%% | Intervall: %d-%ds | Kampf: %s", "Ambient: %s | Chance: %d%% | Interval: %d-%ds | Combat: %s", "Ambiance : %s | Chance : %d%% | Intervalle : %d-%ds | Combat : %s"), addon.db.ambientEnabled and L("an", "on", "actif") or L("aus", "off", "inactif"), addon.db.ambientChance, addon.db.ambientMinInterval, addon.db.ambientMaxInterval, addon.db.ambientInCombat and L("an", "on", "actif") or L("aus", "off", "inactif")))
 end
 
 local function HandleMusic(argument)
