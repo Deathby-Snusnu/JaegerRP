@@ -1,3 +1,5 @@
+# Changelog
+
 ## Aktueller Quellstand: 0.7.3 (unveröffentlicht)
 
 Sprachharmonisierung (RPAddOns #30): individuelle lokale Hilfe-, Status-, Debug-, Listen- und Fehlermeldungen nach Client-Sprache DE/EN/FR, einschließlich vorhandener Warn-/Fehlerpfade. Technische Kennungen, Befehlsgrammatik und RP-Ausgabesprache bleiben unabhängig. Keine Änderung an RP-Texten, Chatversand, Zaubererkennung, Makros oder SavedVariables. Quiet Login unverändert. Automatisierte Tests; Live-Abnahme offen.
@@ -9,8 +11,6 @@ Quiet Login: optionaler, charakterbezogener Modus über RPChatMod; nur Login-Zei
 ## Historischer Quellstand: 0.7.1 (unveröffentlicht)
 
 Einheitliche lokale Lade-, Hilfe- und Statusmeldungen (RPAddOns #30). Eine Login-Zeile mit TOC-Version (moderne/Legacy-API, sonst ?), Klassenfarbe, geladen/inaktiv und tatsächlichem Hilfebefehl. DE/EN/FR für Login und gemeinsame Status-/Debug-Texte nach Client-Sprache; RP-Ausgabesprache unabhängig. Standalone-Helfer, keine neue Abhängigkeit oder Änderung an Chatversand, RP-Texten, SavedVariables oder Makros. Ältere individuelle Diagnose-/Fehlermeldungen bleiben in ihrer bisherigen Sprache. Prüfen im Live-Client steht aus.
-
-# Changelog
 
 Aenderungen an JaegerRP werden in dieser Datei dokumentiert.
 
@@ -55,13 +55,15 @@ Aenderungen an JaegerRP werden in dieser Datei dokumentiert.
 - TOC-Version, Selbst-/Begleiterziele, strukturierte Textauswahl,
   persoenlicher Fallback und gemeinsame Dokumentationsverweise aktualisiert.
 
-### Hinzugefuegt
+### Hinzugefuegt (0.5.0)
+
 - Dynamische Schluessellisten mit `/jrp list`, `/jrp list racial` und
   `/jrp list all` ergaenzt.
 - Zusaetzliche englische und franzoesische Rollenspieltexte fuer
   `RAPTOR_STRIKE` ergaenzt.
 
-### Geaendert
+### Weitere Aenderungen (0.5.0)
+
 - Zielaufloesung unterscheidet aktuelle Ziele, Selbst- und
   Begleiterfaehigkeiten. Selbstfaehigkeiten verwenden keinen Zielnamen;
   MEND_PET, REVIVE_PET und FEED_PET verwenden nur den Begleiter.
@@ -70,7 +72,7 @@ Aenderungen an JaegerRP werden in dieser Datei dokumentiert.
 
 ## [0.4.0] - 2026-10-14
 
-### Geaendert
+### Geaendert (0.4.0)
 
 - Einheitliche Textauswahl und Fallback-Logik.
 - Personaltexte fallen bei unbrauchbarem Pool sauber auf Locale-Texte zurueck.
@@ -78,34 +80,34 @@ Aenderungen an JaegerRP werden in dieser Datei dokumentiert.
 
 ## [2026-10-11] Sprachwahl
 
-### Hinzugefuegt
+### Hinzugefuegt (2026-10-11)
 
 - RP-Ausgabesprache pro Charakter: `deDE`, `enUS` oder `frFR`.
 - Sprachdateien unter `locales/<locale>/`; Deutsch dient fuer fehlende
   aeltere Textpools als Fallback.
 - Befehle `language` und `lang` zur Auswahl der RP-Ausgabesprache.
 
-### Geaendert
+### Geaendert (2026-10-11)
 
 - Locale-Tabellen werden robust einzeln initialisiert.
 - Eine Sprache kann nur aktiviert werden, wenn ihre Dateien geladen wurden.
 
 ## [0.3.0] - 2026-10-09
 
-### Hinzugefuegt
+### Hinzugefuegt (0.3.0)
 
 - Rassenspezifische Texte fuer `HUNTERS_MARK` und `TRACKING` bei Zwergen,
   Nachtelfen, Orcs, Tauren und Trollen.
 - Regressionstests fuer Prioritaet, Rassen-Fallback und Scourge-Alias.
 
-### Geaendert
+### Geaendert (0.3.0)
 
 - Rassentexte werden zwischen eigenen Charaktertexten und allgemeinen
   Jaegertexten ausgewaehlt; Scourge wird als Undead behandelt.
 
 ## [0.2.0] - 2026-10-09
 
-### Hinzugefuegt
+### Hinzugefuegt (0.2.0)
 
 - Gemischte RP-Ausgabe aus gesprochenen Texten und echten `/me`-Emotes.
 - `*...*` als Emote-Markierung in der Textdatenbank; Markierungen werden
@@ -116,7 +118,7 @@ Aenderungen an JaegerRP werden in dieser Datei dokumentiert.
 - Nur in `personalTexts` vorhandene Schluessel werden von `/jrp list`
   beruecksichtigt.
 
-### Geaendert
+### Geaendert (0.2.0)
 
 - Fernkampftexte sind waffenneutral fuer Bogen, Armbrust und Schusswaffen.
 - RP-Texte unterscheiden staerker zwischen Gesprochenem und sichtbarer
@@ -126,7 +128,7 @@ Aenderungen an JaegerRP werden in dieser Datei dokumentiert.
 - Hilfe, Statusausgabe und README an das Textsystem angepasst.
 - Addon-Version auf `0.2.0` erhoeht.
 
-### Behoben
+### Behoben (0.2.0)
 
 - `JaegerRP_CharacterDB.personalTexts` wird bei der Textauswahl ausgewertet.
 - Fehlerhafte oder leere Emote-Markierungen werden nicht gesendet.
@@ -134,7 +136,7 @@ Aenderungen an JaegerRP werden in dieser Datei dokumentiert.
 
 ## [0.1.0] - 2026-10-09
 
-### Hinzugefuegt
+### Hinzugefuegt (0.1.0)
 
 - Grundstruktur mit TOC-Metadaten, `/jrp`-Befehlen und
   `JaegerRP_CharacterDB`.
