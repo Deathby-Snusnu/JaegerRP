@@ -85,6 +85,7 @@ local function ShowDynamicList(mode, kind)
         end
     end
     if mode ~= "racial" and type(addon.db) == "table" then Flat(addon.db.personalTexts, L("Persönlich", "Personal", "Personnel")) end
+    if mode ~= "racial" and addon.GetLocalizedPersonalTexts then Flat(addon.GetLocalizedPersonalTexts(), L("Persönlich", "Personal", "Personnel")) end
     local keys = {}
     for key in pairs(found) do keys[#keys + 1] = key end
     table.sort(keys)
@@ -149,8 +150,8 @@ local function HandleList()
     for key in pairs(addon.texts) do
         found[key] = true
     end
-    if addon.db and addon.db.personalTexts then
-        for key in pairs(addon.db.personalTexts) do
+    if addon.db then
+        for key in pairs(addon.GetPersonalTextKeys()) do
             found[key] = true
         end
     end
