@@ -70,7 +70,7 @@ local function choosePersonalLine(pool, target, pet)
         if #valid > 0 then return valid[math.random(#valid)] end
     end
     return choose(pool, target) or (target and choose(pool.ziel, target))
-        or choose(pool.gruppe, nil) or choose(pool.ziel, nil)
+        or choose(pool.gruppe, target) or choose(pool.ziel, nil)
 end
 
 function addon.GetLocalizedPersonalText(key, target, pet)
