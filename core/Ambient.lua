@@ -19,6 +19,12 @@ local function chooseCategory()
     return categories[math.random(#categories)]
 end
 function addon.BuildAmbient(category)
+    if type(addon.GetLocalizedPersonalText) == "function" then
+        local personal = type(category) == "string"
+            and addon.GetLocalizedPersonalText("AMBIENT_" .. category)
+        personal = personal or addon.GetLocalizedPersonalText("AMBIENT_DEFAULT")
+        if personal then return personal end
+    end
     local lang = addon.GetOutputLanguage()
     local race = addon.GetPlayerRaceToken and addon.GetPlayerRaceToken() or select(2, UnitRace("player"))
     local racial = addon.GetLocalePoolExact(lang, "ambientRacial", race, category)
