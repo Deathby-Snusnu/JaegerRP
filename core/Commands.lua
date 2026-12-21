@@ -105,6 +105,7 @@ end
 
 local function ShowHelp()
     addon.CommandHelp("/jrp")
+    addon.Notify("/jrp personal chance [0-100]")
     addon.Notify("/jrp help | list [racial|all] | status")
     addon.Notify("/jrp chance 0-100 | /jrp cooldown 0-3600")
     addon.Notify("/jrp channel [SAY | YELL | PARTY | RAID | INSTANCE_CHAT | AUTO]")
@@ -251,6 +252,7 @@ function addon.HandleCommand(message)
     argument = argument or ""
 
     if command == "?" then command = "help" end
+    if addon.HandlePersonalChanceCommand and addon.HandlePersonalChanceCommand(command, argument, "/jrp") then return end
     if addon.HandleCommandQuery(command, argument, "/jrp") then return end
     if command == "help" and argument == "" then
         ShowHelp()

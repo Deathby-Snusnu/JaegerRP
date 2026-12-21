@@ -19,40 +19,48 @@ local function chooseCategory()
     return categories[math.random(#categories)]
 end
 function addon.BuildAmbient(category)
-    if type(addon.GetLocalizedPersonalText) == "function" then
-        local personal = type(category) == "string"
-            and addon.GetLocalizedPersonalText("AMBIENT_" .. category)
-        personal = personal or addon.GetLocalizedPersonalText("AMBIENT_DEFAULT")
-        if personal then return personal end
-    end
-    local lang = addon.GetOutputLanguage()
-    local race = addon.GetPlayerRaceToken and addon.GetPlayerRaceToken() or select(2, UnitRace("player"))
-    local racial = addon.GetLocalePoolExact(lang, "ambientRacial", race, category)
-        or addon.GetLocalePoolExact(lang, "ambientRacialExtra", race, category)
-        or addon.GetLocalePoolExact("deDE", "ambientRacial", race, category)
-        or addon.GetLocalePoolExact("deDE", "ambientRacialExtra", race, category)
-    local eligible = {}
-    local function addEligible(pool)
-        for _, line in ipairs(pool or {}) do
-            if type(line) == "string" and line ~= "" and not line:find("%s", 1, true)
-                and not line:find("%p", 1, true) then
-                eligible[#eligible+1] = line
-            end
+    local function personalText()
+        if type(addon.GetLocalizedPersonalText) == "function" then
+            local personal = type(category) == "string"
+                and addon.GetLocalizedPersonalText("AMBIENT_" .. category)
+            personal = personal or addon.GetLocalizedPersonalText("AMBIENT_DEFAULT")
+            if personal then return personal end
         end
     end
-    addEligible(racial)
-    local racialCount = #eligible
-    if not racial or mixedCategories[category] then
-        addEligible(addon.GetLocalePoolExact(lang, "ambient", category)
-            or addon.GetLocalePoolExact("deDE", "ambient", category))
+    local function standardText()
+        local lang = addon.GetOutputLanguage()
+        local race = addon.GetPlayerRaceToken and addon.GetPlayerRaceToken() or select(2, UnitRace("player"))
+        local racial = addon.GetLocalePoolExact(lang, "ambientRacial", race, category)
+            or addon.GetLocalePoolExact(lang, "ambientRacialExtra", race, category)
+            or addon.GetLocalePoolExact("deDE", "ambientRacial", race, category)
+            or addon.GetLocalePoolExact("deDE", "ambientRacialExtra", race, category)
+        local eligible = {}
+        local function addEligible(pool)
+            for _, line in ipairs(pool or {}) do
+                if type(line) == "string" and line ~= "" and not line:find("%s", 1, true)
+                    and not line:find("%p", 1, true) then
+                    eligible[#eligible+1] = line
+                end
+            end
+        end
+        addEligible(racial)
+        local racialCount = #eligible
+        if not racial or mixedCategories[category] then
+            addEligible(addon.GetLocalePoolExact(lang, "ambient", category)
+                or addon.GetLocalePoolExact("deDE", "ambient", category))
+        end
+        if #eligible == 0 then return nil end
+        local index = math.random(#eligible)
+        local line = eligible[index]
+        if index > racialCount and addon.StylizeRacialText then
+            return addon.StylizeRacialText(lang, race, "TRACKING", line)
+        end
+        return line
     end
-    if #eligible == 0 then return nil end
-    local index = math.random(#eligible)
-    local line = eligible[index]
-    if index > racialCount and addon.StylizeRacialText then
-        return addon.StylizeRacialText(lang, race, "TRACKING", line)
+    if addon.SelectPersonalOrStandard then
+        return addon.SelectPersonalOrStandard(personalText, standardText)
     end
-    return line
+    return personalText() or standardText()
 end
 function addon.QueueAmbient(category)
     if not addon.ready or not addon.isHunter or not addon.db or not addon.db.ambientEnabled then return false end
