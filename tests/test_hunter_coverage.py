@@ -63,7 +63,7 @@ class HunterCoverageTests(unittest.TestCase):
                         entries.index("core/RacialVoices.lua"))
         self.assertLess(entries.index("core/Text.lua"),
                         entries.index("JaegerRP.lua"))
-        self.assertIn("## Version: 0.7.4", toc)
+        self.assertIn("## Version: 0.7.5", toc)
 
     def test_no_old_filler_or_racial_placeholders(self):
         for lang in LANGUAGES:
